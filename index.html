@@ -727,7 +727,7 @@
     /* La línea es un elemento con fondo (no border-bottom) para que también salga en el PNG. */
     .badge-signature-rule { position: absolute; right: 0; bottom: 0; left: 0; height: .25mm; background: var(--gafete-marino); }
     .badge-back .badge-signature-text { display: block; }
-    .badge-back .badge-signature-image { position: absolute; inset: 0 0 .4mm; width: 100%; height: calc(100% - .4mm); object-fit: contain; object-position: center bottom; }
+    .badge-back .badge-signature-image { position: absolute; inset: 0 0 .4mm; width: 100%; height: calc(100% - .4mm); object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; }
     .badge-back .badge-company-address { top: 61.5mm; left: 3mm; right: 3mm; display: grid; gap: .25mm; color: var(--gafete-marino); font-size: 6.5pt; font-style: normal; line-height: 1.2; }
     .badge-address-line { display: block; white-space: nowrap; }
     .badge-address-first { display: flex; align-items: center; justify-content: center; gap: 1mm; }
@@ -1234,6 +1234,13 @@
       ["Raúl Osorio Vargas", "assets/img/mantenimiento"],
       ["Rolando Palacios Ramírez", "assets/img/mantenimiento"],
       ["Samuel Ferrel Silva", "assets/img/mantenimiento"],
+      ["Adan Bahena Gil", "assets/img/mantenimiento"],
+      ["Adolfo Angel Sotelo Maya", "assets/img/mantenimiento"],
+      ["Alan Josue Camacho Gomez", "assets/img/mantenimiento"],
+      ["Aldo Yair Perez Hernandez", "assets/img/mantenimiento"],
+      ["Angel Giovanni Rosales Cruz", "assets/img/mantenimiento"],
+      ["Avinabda Espinoza Roman", "assets/img/mantenimiento"],
+      ["Ángel Aguilar Luna", "assets/img/mantenimiento"],
       ["Emilio Reyes Santamaria", "assets/img/administracion y finanzas"],
       ["Erika Yanet Porras Reyes", "assets/img/administracion y finanzas"],
       ["Ibán de Jesús Reyes Rodríguez", "assets/img/administracion y finanzas"],
@@ -1586,6 +1593,38 @@
 
     function valorCapturado(valor) {
       return String(valor ?? "").trim() || camposSinDato;
+    }
+
+    const tiposSangre = ["O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"];
+    const tipoSangreNoEspecificado = "No especificado";
+
+    // Acepta capturas previas como "o +", "O positivo" o "AB neg" y las lleva al formato de la lista.
+    function normalizarTipoSangre(valor) {
+      const texto = String(valor ?? "").trim();
+      if (!texto) return "";
+      const limpio = normalizarTexto(texto).replace(/\s+/g, " ").trim();
+      if (["no especificado", "no lo se", "desconocido", "n/a", "na", "-"].includes(limpio)) return tipoSangreNoEspecificado;
+      const coincidencia = limpio.match(/^(ab|a|b|o|0)\s*(\+|-|positivo|negativo|pos|neg)$/);
+      if (!coincidencia) return texto;
+      const grupo = coincidencia[1] === "0" ? "O" : coincidencia[1].toUpperCase();
+      return grupo + (coincidencia[2].startsWith("n") || coincidencia[2] === "-" ? "-" : "+");
+    }
+
+    function opcionesTipoSangreHtml(valorActual) {
+      const actual = normalizarTipoSangre(valorActual);
+      const opcion = (valor, texto) => `<option value="${html(valor)}" ${actual === valor ? "selected" : ""}>${html(texto)}</option>`;
+      const conocido = !actual || actual === tipoSangreNoEspecificado || tiposSangre.includes(actual);
+      return opcion("", "Pendiente de captura")
+        + opcion(tipoSangreNoEspecificado, "No especificar (no lo conoce)")
+        + `<optgroup label="Tipos de sangre">${tiposSangre.map((tipo) => opcion(tipo, tipo)).join("")}</optgroup>`
+        + (conocido ? "" : opcion(actual, `${actual} (captura anterior)`));
+    }
+
+    // Valor que se imprime en el gafete: si no se especifica, la casilla queda con una raya.
+    function tipoSangreGafete(valor) {
+      const tipo = normalizarTipoSangre(valor);
+      if (tipo === tipoSangreNoEspecificado) return "—";
+      return valorCapturado(tipo);
     }
 
     function tipoPersona(persona) {
@@ -2430,7 +2469,7 @@
           <div><span class="detail-label">ID de empleado</span><span class="detail-value">${html(valorCapturado(persona.idEmpleado))}</span></div>
           <div><span class="detail-label">Correo</span><span class="detail-value">${html(valorCapturado(persona.email))}</span></div>
           <div><span class="detail-label">Fecha de nacimiento</span><span class="detail-value">${html(formatoFecha(persona.fechaNacimiento))}</span></div>
-          <div><span class="detail-label">Tipo de sangre</span><span class="detail-value">${html(valorCapturado(persona.tipoSangre))}</span></div>
+          <div><span class="detail-label">Tipo de sangre</span><span class="detail-value">${html(valorCapturado(normalizarTipoSangre(persona.tipoSangre)))}</span></div>
           <div class="wide"><span class="detail-label">Jefe directo</span>${jefe
             ? `<span class="detail-value link-value" data-open-person="${html(idKey(jefe.id))}">${html(jefe.nombre)}</span>`
             : '<span class="detail-value">Sin jefe directo</span>'}</div>
@@ -2455,7 +2494,7 @@
           <label>Preparación académica (una credencial por línea)<textarea name="formacion" placeholder="Ejemplo:&#10;Licenciatura en ...&#10;Diplomado en ...&#10;Certificación en ...">${html(persona.formacion || "")}</textarea></label>
           <label>Fecha de ingreso<input name="fechaIngreso" type="date" value="${fechaValida(persona.fechaIngreso) ? html(persona.fechaIngreso) : ""}"></label>
           <label>Fecha de nacimiento<input name="fechaNacimiento" type="date" value="${fechaNacimientoValida(persona.fechaNacimiento) ? html(persona.fechaNacimiento) : ""}"></label>
-          <label>Tipo de sangre<input name="tipoSangre" value="${html(persona.tipoSangre || "")}" maxlength="12" placeholder="Ej. O+"></label>
+          <label>Tipo de sangre<select name="tipoSangre">${opcionesTipoSangreHtml(persona.tipoSangre)}</select></label>
           <label>Vigencia del gafete<input name="vigencia" value="${html(persona.vigencia || "")}" placeholder="Pendiente de captura"></label>
           <label>Número de seguridad social<input name="numeroSeguroSocial" value="${html(persona.numeroSeguroSocial || "")}" placeholder="Pendiente de captura"></label>
           <label>Contacto de emergencia<input name="contactoEmergencia" value="${html(persona.contactoEmergencia || "")}" placeholder="Nombre y teléfono"></label>
@@ -2728,6 +2767,20 @@
       return `<strong>${html(partes[1].trim())}</strong><strong class="badge-back-phone">${html(partes[2].trim())}</strong>`;
     }
 
+    // Firmas digitalizadas de empleados para el reverso del gafete, por nombre
+    // completo (sin importar acentos ni mayúsculas). Para agregar otra firma, sube
+    // la imagen (fondo blanco o transparente) y añade aquí su nombre y ruta.
+    const firmasEmpleadoGafete = new Map([
+      ["Emilio Reyes Santamaria", "GafetesDRFC/Assets/firma_emilio.jpg"]
+    ].map(([nombre, ruta]) => [normalizarTexto(nombre).trim(), ruta]));
+
+    function firmaEmpleadoGafete(persona) {
+      const ruta = firmasEmpleadoGafete.get(normalizarTexto(persona.nombre).trim());
+      return ruta
+        ? `<img class="badge-signature-image" src="${html(ruta)}" alt="" aria-hidden="true">`
+        : "";
+    }
+
     function contenidoGafete(persona, lado = "frente", estilo = estiloGafete, mostrarGuias = false) {
       const estiloSeguro = ["estandar", "ahorro", "banda"].includes(estilo) ? estilo : "estandar";
       const claseEstilo = estiloSeguro === "ahorro" ? "badge-style-savings" :
@@ -2758,10 +2811,10 @@
         return `<article class="badge-card badge-back ${claseEstilo} ${modo}">
           ${arteCuerpo}${arteOficina}${arteCampo}${acento}${marca}
           <div class="badge-emergency-title"><img class="badge-emergency-icon" src="${iconoCruzGafete}" alt="" aria-hidden="true"><span class="badge-emergency-text">INFORMACIÓN DE EMERGENCIA</span></div>
-          <div class="badge-back-box badge-blood-box"><span class="badge-back-field-label">TIPO DE SANGRE</span><strong class="badge-blood-value">${html(valorCapturado(persona.tipoSangre))}</strong></div>
+          <div class="badge-back-box badge-blood-box"><span class="badge-back-field-label">TIPO DE SANGRE</span><strong class="badge-blood-value">${html(tipoSangreGafete(persona.tipoSangre))}</strong></div>
           <div class="badge-back-box badge-contact-box"><span class="badge-back-field-label">CONTACTO DE EMERGENCIA</span>${contactoEmergenciaGafete(persona.contactoEmergencia)}</div>
           <div class="badge-signatures">
-            <div class="badge-signature"><span class="badge-signature-line"><span class="badge-signature-rule"></span></span><span class="badge-signature-text">Firma del empleado</span></div>
+            <div class="badge-signature"><span class="badge-signature-line"><span class="badge-signature-rule"></span>${firmaEmpleadoGafete(persona)}</span><span class="badge-signature-text">Firma del empleado</span></div>
             <div class="badge-signature"><span class="badge-signature-line"><span class="badge-signature-rule"></span><img class="badge-signature-image" src="assets/img/gafete/elementos/firma_direccion.png" alt="" aria-hidden="true"></span><span class="badge-signature-text">Firma de la dirección</span></div>
           </div>
           <address class="badge-company-address">
@@ -3319,6 +3372,8 @@
         const opacidad = Number.parseFloat(estilo.opacity);
         contexto.globalAlpha = Number.isFinite(opacidad) ? opacidad : 1;
         contexto.filter = estilo.filter === "none" ? "none" : estilo.filter;
+        // mix-blend-mode: multiply (firmas en JPG): el fondo blanco de la imagen desaparece.
+        if (estilo.mixBlendMode === "multiply") contexto.globalCompositeOperation = "multiply";
         contexto.drawImage(fuente, sx, sy, sw, sh, area.x, area.y, area.width, area.height);
         contexto.restore();
       };
@@ -4200,6 +4255,7 @@
         mostrarError("La fecha de nacimiento debe ser válida y no puede estar en el futuro.");
         return;
       }
+      cambios.tipoSangre = normalizarTipoSangre(cambios.tipoSangre);
       try {
         const personaId = el("panel-content").querySelector("[data-edit-person]")?.dataset.editPerson;
         if (!personaId) throw new Error("No se encontró la ficha que se está editando.");
