@@ -521,6 +521,8 @@
     .anniversary-row + .anniversary-row { margin-top: 8px; }
     .anniversary-row small { display: block; color: var(--muted); }
     .anniversary-row .control { min-height: 32px; padding: 6px 9px; }
+    .anniversary-actions { display: grid; justify-items: end; gap: 4px; }
+    .anniversary-send-status { max-width: 190px; text-align: right; font-size: 10px; }
     .anniversary-dialog #export-anniversaries {
       position: relative; z-index: 1; margin-top: 10px;
       background: linear-gradient(135deg, rgba(255, 214, 10, .18), rgba(255, 255, 255, .85));
@@ -551,7 +553,7 @@
     .badge-card {
       --badge-accent: var(--badge-blue);
       position: relative; display: grid; grid-template-rows: auto .4mm 38mm auto auto auto auto auto .4mm; align-content: space-between;
-      gap: .55mm; overflow: hidden; width: 54mm; height: 85.6mm; padding: 1.5mm 3mm;
+      gap: .55mm; overflow: hidden; width: 54.4mm; height: 86.4mm; padding: 1.5mm 3mm;
       color: var(--badge-black); border: .15mm solid #d4d7da; border-radius: 3mm; background: #fff;
       box-shadow: none; font-family: Arial, Helvetica, sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact;
     }
@@ -592,6 +594,8 @@
     .badge-frame-zoom { display: grid; grid-template-columns: auto minmax(150px, 1fr) auto; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
     .badge-frame-zoom input { width: 100%; accent-color: var(--accent); }
     .badge-frame-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .badge-preview-settings #badge-validity-month { min-width: 130px; }
+    .badge-preview-settings #badge-validity-year { min-width: 90px; }
     .badge-frame-notice { color: var(--muted); font-size: 11px; text-align: center; }
     .badge-frame-guides[hidden] { display: none; }
     .badge-name { align-self: center; max-width: 100%; max-height: 2.35em; overflow: hidden; color: #10243a; font-size: 11pt; font-weight: 700; line-height: 1.08; text-align: center; text-transform: uppercase; }
@@ -617,7 +621,7 @@
     .badge-style-band.logo-missing .badge-brand { background: #fff; }
     .badge-style-savings .badge-brand, .badge-style-savings .badge-job { color: #444; }
     /* ===================== Gafete DRFC — diseño 2026 =====================
-       Tarjeta CR80 vertical: 54 × 85.6 mm. Todo se posiciona en mm absolutos para
+       Tarjeta CR80 vertical: 54.4 × 86.4 mm. Todo se posiciona en mm absolutos para
        que pantalla, impresión, PNG y PowerPoint coincidan. Solo se usan fondos
        sólidos, bordes, un anillo (box-shadow sin desplazamiento), <img> y texto:
        es lo que sabe pintar pintarGafeteEnCanvas() (no pseudo-elementos ni
@@ -656,7 +660,7 @@
 
     /* ---------- Frente (Oficina), en mm desde arriba ----------
        cinta 0–16 · foto 17–48 · nombre 48–56 · puesto 56.9–61.1 · área 63.1–68.7
-       · ID/vigencia 70.8–78 · franja 79.6–85.6 */
+       · ID/vigencia 70.8–78 · franja 79.6–86.4 */
     .badge-corporate-front .badge-hero { top: 17mm; left: 0; right: 0; display: grid; place-items: center; height: 31mm; }
     .badge-corporate-front .badge-photo { width: 29mm; height: 29mm; border: 1mm solid var(--gafete-marino); border-radius: 50%; background: #edf3fa; box-shadow: 0 0 0 .55mm #cfe0f2; }
     .badge-corporate-front .badge-photo-frame, .badge-corporate-front .badge-frame-guides { display: none; }
@@ -693,7 +697,7 @@
 
     /* ---------- Frente (Campo): lleva además "Al servicio de" + logo del cliente ----------
        cinta 0–13 · foto 13.6–39.4 · nombre 39.8–47.3 · puesto 47.9–51.7 · área 53.4–58.8
-       · ID/vigencia 60.4–66.8 · servicio 68.1–77.5 · franja 79.6–85.6 */
+       · ID/vigencia 60.4–66.8 · servicio 68.1–77.5 · franja 79.6–86.4 */
     .badge-corporate-front.badge-mode-campo .badge-hero { top: 13.6mm; height: 25.8mm; }
     .badge-corporate-front.badge-mode-campo .badge-photo { width: 24.5mm; height: 24.5mm; }
     .badge-corporate-front.badge-mode-campo .badge-name { top: 39.8mm; height: 7.5mm; }
@@ -710,7 +714,7 @@
     /* ---------- Reverso, en mm desde arriba ----------
        cinta 0–16 (Campo 0–13) · [19–24 libre: folio grabado de fábrica]
        · banda de emergencia 25–30 · cajas 31–43 · firmas 45–58.6 · dirección 61.5–70.5
-       · leyenda 72.6–77 · franja 81–85.6 */
+       · leyenda 72.6–77 · franja 81–86.4 */
     .badge-emergency-title { top: 25mm; left: 2.8mm; right: 2.8mm; display: flex; align-items: center; justify-content: center; gap: 1.6mm; height: 5mm; border-radius: 1.3mm; background: var(--gafete-marino); }
     .badge-emergency-icon { display: block; width: 3.2mm; height: 3.2mm; }
     .badge-emergency-text { display: block; color: #fff; font-size: 7pt; font-weight: 700; line-height: 5mm; letter-spacing: .02em; white-space: nowrap; }
@@ -758,15 +762,6 @@
     .badge-picker select, .badge-picker input { min-height: 36px; width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 7px; color: var(--text); background: var(--surface); }
     .badge-picker-list { max-height: 45vh; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
     .badge-picker-list label { display: flex; gap: 8px; padding: 7px 9px; border-bottom: 1px solid var(--border); }
-    .badge-sheet-page { display: grid; place-items: center; width: 215.9mm; height: 279.4mm; break-after: page; page-break-after: always; }
-    .badge-sheet { display: grid; grid-template-columns: repeat(3, 54mm); grid-template-rows: repeat(3, 85.6mm); gap: 2mm; justify-content: center; }
-    .badge-sheet-item { position: relative; width: 54mm; height: 85.6mm; }
-    .badge-sheet-item::before { position: absolute; z-index: 1; inset: -1mm; content: ""; pointer-events: none;
-      background: linear-gradient(#999,#999) left top/3mm .1mm no-repeat, linear-gradient(#999,#999) left top/.1mm 3mm no-repeat,
-        linear-gradient(#999,#999) right top/3mm .1mm no-repeat, linear-gradient(#999,#999) right top/.1mm 3mm no-repeat,
-        linear-gradient(#999,#999) left bottom/3mm .1mm no-repeat, linear-gradient(#999,#999) left bottom/.1mm 3mm no-repeat,
-        linear-gradient(#999,#999) right bottom/3mm .1mm no-repeat, linear-gradient(#999,#999) right bottom/.1mm 3mm no-repeat; }
-
     .horizontal .tree-root { justify-content: flex-start; }
     .horizontal .person-node { flex-direction: row; align-items: flex-start; }
     .horizontal .person-node[data-depth="1"],
@@ -840,35 +835,6 @@
       .table-tools { display: none; }
       .hr-table { white-space: normal; font-size: 8pt; }
       .hr-table th, .hr-table td { padding: 4px; }
-    }
-    @media print {
-      body.printing-badge { margin: 0; background: #fff; }
-      body.printing-badge * { visibility: hidden !important; }
-      body.printing-badge #badge-print-area, body.printing-badge #badge-print-area * { visibility: visible !important; }
-      body.printing-badge #badge-print-area { position: fixed; inset: 0; display: flex !important; align-items: center; justify-content: center; }
-      body.printing-badge.badge-single { page: badge-single; }
-      body.printing-badge.badge-multiple { page: badge-multiple; }
-      @page badge-single { size: letter portrait; margin: 0; }
-      @page badge-multiple { size: letter portrait; margin: 0; }
-      body.printing-badge .badge-card { box-shadow: none !important; }
-      .badge-print-page {
-        display: grid; place-items: start center; box-sizing: border-box;
-        width: 216mm; height: 279mm; padding-top: 8mm;
-        break-after: page; page-break-after: always;
-      }
-      body.printing-badge.badge-single #badge-print-area { position: static; inset: auto; display: block !important; padding: 0; }
-      body.printing-badge.badge-single .badge-print-page:last-child { break-after: auto; page-break-after: auto; }
-      body.printing-badge.badge-single .badge-print-page > .badge-card {
-        transform: scale(var(--badge-print-scale, 1.5));
-        transform-origin: top center;
-      }
-      body.printing-badge.badge-multiple #badge-print-area { position: static; display: block !important; padding: 0; }
-      body.printing-badge.badge-multiple .badge-sheet-page { break-after: page; page-break-after: always; }
-      body.printing-badge.badge-multiple .badge-sheet-page:last-child { break-after: auto; page-break-after: auto; }
-      body.printing-badge.badge-multiple .badge-sheet-item { break-inside: avoid; }
-      body.printing-badge .badge-preview, body.printing-badge .badge-dialog, body.printing-badge .badge-actions { display: none !important; }
-      body.printing-badge .badge-card, body.printing-badge .badge-sheet-page { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
-      body.printing-badge .badge-frame-guides { display: none !important; }
     }
   </style>
 </head>
@@ -984,18 +950,25 @@
         <label id="badge-client-logo-setting" class="badge-client-logo-setting" hidden>Empresa de servicio
           <select id="badge-client-logo-preview"></select>
         </label>
-        <label>Estilo de impresión
-          <select id="badge-style-preview">
-            <option value="estandar">Estándar</option>
-            <option value="ahorro">Ahorro máximo (blanco y negro)</option>
-            <option value="banda">Banda azul</option>
+        <label for="badge-validity-month">Mes de vigencia
+          <select id="badge-validity-month">
+            <option value="1">Enero</option>
+            <option value="2">Febrero</option>
+            <option value="3">Marzo</option>
+            <option value="4">Abril</option>
+            <option value="5">Mayo</option>
+            <option value="6">Junio</option>
+            <option value="7">Julio</option>
+            <option value="8">Agosto</option>
+            <option value="9">Septiembre</option>
+            <option value="10">Octubre</option>
+            <option value="11">Noviembre</option>
+            <option value="12">Diciembre</option>
           </select>
         </label>
-        <label>Escala de impresión
-          <input id="badge-print-scale" type="range" min="100" max="200" step="5" value="150">
-          <output id="badge-print-scale-value" for="badge-print-scale">150%</output>
+        <label for="badge-validity-year">Año de vigencia
+          <select id="badge-validity-year"></select>
         </label>
-        <span id="badge-style-note" class="panel-empty" aria-live="polite"></span>
       </div>
       <p class="notice">En modalidad Campo, selecciona la empresa de servicio para mostrar su logo junto a la leyenda “Al servicio de...”.</p>
       <div class="badge-preview-tools" aria-label="Zoom de vista previa">
@@ -1010,49 +983,35 @@
         <div class="badge-frame-actions">
           <button class="control" id="reset-badge-frame" type="button">Restablecer encuadre</button>
           <button class="control" id="apply-badge-frame-all" type="button">Aplicar este encuadre a todos los que no tengan uno propio</button>
-          <button class="control" id="export-badge-frames" type="button">Exportar encuadres (JSON)</button>
-          <button class="control" id="import-badge-frames" type="button">Importar encuadres (JSON)</button>
-          <input id="badge-frames-file" type="file" accept=".json,application/json" hidden>
         </div>
-        <div class="badge-frame-notice">Arrastra la foto para ajustar la posición. Los encuadres solo se guardan en este navegador; expórtalos para conservarlos o compartirlos.</div>
+        <div class="badge-frame-notice">Arrastra la foto para ajustar la posición. El encuadre se guarda en este navegador.</div>
         <div id="badge-frame-status" class="badge-frame-notice" aria-live="polite"></div>
       </div>
       <div class="badge-actions">
         <button class="control" id="badge-side-toggle" type="button">Ver reverso</button>
-        <button class="control primary" id="print-badge" type="button">Imprimir ambos lados</button>
-        <button class="control" id="download-badge" type="button">Descargar gafete editable (HTML)</button>
         <button class="control" id="download-badge-png" type="button">Descargar PNG (frente y reverso)</button>
-        <button class="control" id="open-multi-badge" type="button">Imprimir varios (hoja carta)</button>
+        <button class="control" id="download-badge-pptx" type="button">Descargar gafete en PowerPoint</button>
+        <button class="control" id="open-multi-badge" type="button">Descargar varios en PowerPoint</button>
       </div>
       <div id="badge-preview-notes" class="badge-missing-notes" aria-live="polite"></div>
     </div>
   </section>
   <section id="multi-badge-dialog" class="badge-dialog" role="dialog" aria-modal="true" aria-labelledby="multi-badge-title">
     <div class="dialog-card">
-      <div class="dialog-heading"><h2 id="multi-badge-title">Imprimir o exportar varios gafetes</h2><button class="icon-control" id="close-multi-badge" type="button" aria-label="Cerrar">×</button></div>
+      <div class="dialog-heading"><h2 id="multi-badge-title">Descargar varios gafetes en PowerPoint</h2><button class="icon-control" id="close-multi-badge" type="button" aria-label="Cerrar">×</button></div>
       <div class="badge-picker">
         <label>Buscar empleado<input id="badge-search" type="search" placeholder="Nombre o ID de empleado"></label>
         <label>Área<select id="badge-area"><option value="">Todas las áreas</option></select></label>
         <label>Tipo<select id="badge-type"><option value="">Todos los tipos</option></select></label>
         <label>Modalidad<select id="badge-mode"><option value="">Oficina y campo</option><option value="oficina">Oficina</option><option value="campo">Campo</option></select></label>
-        <label>Estilo de impresión
-          <select id="badge-style-multiple">
-            <option value="estandar">Estándar</option>
-            <option value="ahorro">Ahorro máximo (blanco y negro)</option>
-            <option value="banda">Banda azul</option>
-          </select>
-        </label>
       </div>
-      <div id="badge-multiple-style-note" class="panel-empty" aria-live="polite"></div>
       <div id="badge-picker-list" class="badge-picker-list"></div>
       <p class="notice">El PowerPoint tendrá dos diapositivas por persona (frente y reverso), de 5.44 × 8.64 cm cada una.</p>
       <div class="badge-actions">
-        <button class="control primary" id="print-multiple-badges" type="button">Imprimir seleccionados (3 × 3)</button>
-        <button class="control" id="export-multiple-badges-pptx" type="button">Exportar seleccionados a PowerPoint</button>
+        <button class="control primary" id="export-multiple-badges-pptx" type="button">Descargar selección en PowerPoint</button>
       </div>
     </div>
   </section>
-  <div id="badge-print-area" hidden></div>
   <section id="vacancy-dialog" class="badge-dialog" role="dialog" aria-modal="true" aria-labelledby="vacancy-title">
     <div class="dialog-card">
       <div class="dialog-heading"><h2 id="vacancy-title">Puestos y vacantes</h2><button class="icon-control" id="close-vacancies" type="button" aria-label="Cerrar">×</button></div>
@@ -1114,9 +1073,8 @@
     /* ============================== Datos ============================== */
     const ENCUADRE_POR_DEFECTO = { zoom: 1.15, x: 50, y: 15 };
     const claveEncuadresGafete = "drfc_gafete_encuadres_v1";
-    let estiloGafete = "estandar";
+    const estiloGafete = "estandar";
     let zoomGafete = 1;
-    let escalaGafeteImpresion = 1.5;
     let personasActivas = typeof personas !== "undefined" && Array.isArray(personas)
       ? personas.slice()
       : (Array.isArray(organigrama)
@@ -1451,7 +1409,7 @@
     }
 
     function avisarFotoAusente(imgElemento) {
-      const nota = imgElemento.closest("#badge-preview, #badge-print-area")?.querySelector("[data-badge-photo-note]");
+      const nota = imgElemento.closest("#badge-preview")?.querySelector("[data-badge-photo-note]");
       if (nota) nota.textContent = "Sin foto disponible; se muestran iniciales.";
       imgElemento.closest(".badge-photo")?.classList.remove("has-photo");
       const guias = imgElemento.closest(".badge-photo")?.querySelector(".badge-frame-guides");
@@ -1623,7 +1581,7 @@
     // Valor que se imprime en el gafete: si no se especifica, la casilla queda con una raya.
     function tipoSangreGafete(valor) {
       const tipo = normalizarTipoSangre(valor);
-      if (tipo === tipoSangreNoEspecificado) return "—";
+      if (!tipo || tipo === tipoSangreNoEspecificado) return "—";
       return valorCapturado(tipo);
     }
 
@@ -2556,6 +2514,221 @@
         .sort((a, b) => a.fecha.faltan - b.fecha.faltan || a.persona.nombre.localeCompare(b.persona.nombre, "es"));
     }
 
+    const imagenesFelicitacionCache = new Map();
+
+    function cargarImagenFelicitacion(ruta, etiqueta) {
+      if (imagenesFelicitacionCache.has(ruta)) return imagenesFelicitacionCache.get(ruta);
+      const imagen = new Image();
+      const carga = new Promise((resolver, rechazar) => {
+        imagen.onload = () => resolver(imagen);
+        imagen.onerror = () => {
+          imagenesFelicitacionCache.delete(ruta);
+          rechazar(new Error(`No se pudo cargar ${etiqueta}.`));
+        };
+        imagen.src = encodeURI(ruta);
+      });
+      imagenesFelicitacionCache.set(ruta, carga);
+      return carga;
+    }
+
+    async function cargarFotoFelicitacion(persona) {
+      const imagen = new Image();
+      cargarFoto(imagen, persona.nombre);
+      const resultado = cacheFotos.get(persona.nombre);
+      if (resultado === "sin foto") return null;
+      if (resultado && typeof resultado.then === "function" && !(await resultado)) return null;
+      if (!imagen.src) return null;
+      try {
+        await imagen.decode();
+      } catch (error) {
+        if (cacheFotos.get(persona.nombre) === "sin foto") return null;
+        throw new Error(`No se pudo cargar la foto de ${persona.nombre}: ${error.message}`);
+      }
+      return imagen.naturalWidth ? imagen : null;
+    }
+
+    function lineasTextoFelicitacion(contexto, texto, ancho) {
+      const lineas = [];
+      let linea = "";
+      String(texto).trim().split(/\s+/).forEach((palabra) => {
+        const prueba = linea ? `${linea} ${palabra}` : palabra;
+        if (linea && contexto.measureText(prueba).width > ancho) {
+          lineas.push(linea);
+          linea = palabra;
+        } else linea = prueba;
+      });
+      if (linea) lineas.push(linea);
+      return lineas;
+    }
+
+    function dibujarTextoFelicitacion(contexto, texto, x, y, ancho, interlineado, alineacion = "left") {
+      const lineas = lineasTextoFelicitacion(contexto, texto, ancho);
+      contexto.textAlign = alineacion;
+      lineas.forEach((linea, indice) => contexto.fillText(linea, x, y + indice * interlineado));
+      return lineas.length * interlineado;
+    }
+
+    function dibujarFotoFelicitacion(contexto, imagen, persona, x, y, ancho, alto) {
+      if (!imagen) {
+        contexto.fillStyle = "#dce3e9";
+        contexto.fillRect(x, y, ancho, alto);
+        contexto.fillStyle = "#1c3140";
+        contexto.font = "bold 42px Arial, Helvetica, sans-serif";
+        contexto.textAlign = "center";
+        contexto.textBaseline = "middle";
+        contexto.fillText(iniciales(persona.nombre), x + ancho / 2, y + alto / 2);
+        contexto.textBaseline = "alphabetic";
+        return;
+      }
+      const escala = Math.max(ancho / imagen.naturalWidth, alto / imagen.naturalHeight);
+      const anchoFuente = ancho / escala;
+      const altoFuente = alto / escala;
+      const sx = (imagen.naturalWidth - anchoFuente) / 2;
+      const sy = (imagen.naturalHeight - altoFuente) / 2;
+      contexto.drawImage(imagen, sx, sy, anchoFuente, altoFuente, x, y, ancho, alto);
+    }
+
+    async function generarImagenFelicitacion(persona, anios, esHoy) {
+      const anioAniversario = Number(persona.fechaIngreso.slice(0, 4)) + anios;
+      const fecha = diaMesAniversario(persona.fechaIngreso, anioAniversario);
+      const fechaCompleta = new Intl.DateTimeFormat("es-MX", {
+        day: "numeric", month: "long", year: "numeric"
+      }).format(fecha);
+      const [foto, logo, firma] = await Promise.all([
+        cargarFotoFelicitacion(persona),
+        cargarImagenFelicitacion("assets/images/79e10c42b075b93cfef7b70ec04d0c1f.png", "el logo de DRFC"),
+        cargarImagenFelicitacion("assets/images/e725dfff1ca0a786c8cd78e2d2e622ed.png", "la firma de Dirección")
+      ]);
+
+      const escala = 2;
+      const anchoLienzo = 600;
+      const altoLienzo = 1080;
+      const canvas = document.createElement("canvas");
+      canvas.width = anchoLienzo * escala;
+      canvas.height = altoLienzo * escala;
+      const contexto = canvas.getContext("2d");
+      if (!contexto) throw new Error("El navegador no pudo crear el lienzo de imagen.");
+      contexto.imageSmoothingEnabled = true;
+      contexto.imageSmoothingQuality = "high";
+      contexto.scale(escala, escala);
+      contexto.fillStyle = "#ffffff";
+      contexto.fillRect(0, 0, anchoLienzo, altoLienzo);
+
+      contexto.fillStyle = "#3d5566";
+      contexto.font = "bold 15px Arial, Helvetica, sans-serif";
+      contexto.textAlign = "left";
+      contexto.fillText("DRFC INGENIERÍA S.A. DE C.V.", 24, 43);
+      contexto.fillStyle = "#1c3140";
+      contexto.textAlign = "right";
+      contexto.fillText(fechaCompleta.toLocaleUpperCase("es-MX"), 576, 43);
+
+      const heroX = 24;
+      const heroY = 74;
+      const heroWidth = 552;
+      const heroHeight = 354;
+      const panelWidth = heroWidth * 0.55;
+      contexto.fillStyle = "#12212e";
+      contexto.fillRect(heroX, heroY, panelWidth, heroHeight);
+      contexto.fillStyle = "#e9eef2";
+      contexto.fillRect(heroX + panelWidth, heroY, heroWidth - panelWidth, heroHeight);
+      dibujarFotoFelicitacion(
+        contexto, foto, persona,
+        heroX + panelWidth + 10, heroY + 14,
+        heroWidth - panelWidth - 20, 325
+      );
+
+      const textoX = heroX + 22;
+      const anchoTexto = panelWidth - 44;
+      contexto.fillStyle = "#cbf37c";
+      contexto.font = "bold 58px Arial, Helvetica, sans-serif";
+      contexto.textAlign = "left";
+      contexto.fillText(String(anios), textoX, heroY + 74);
+      contexto.fillStyle = "#ffffff";
+      contexto.font = "bold 17px Arial, Helvetica, sans-serif";
+      if ("letterSpacing" in contexto) contexto.letterSpacing = "1px";
+      contexto.fillText(anios === 1 ? "AÑO CON NOSOTROS" : "AÑOS CON NOSOTROS", textoX, heroY + 130);
+      if ("letterSpacing" in contexto) contexto.letterSpacing = "0px";
+      contexto.fillStyle = "#526b7a";
+      contexto.fillRect(textoX, heroY + 152, anchoTexto, 2);
+
+      contexto.fillStyle = "#ffffff";
+      contexto.font = "bold 21px Arial, Helvetica, sans-serif";
+      const lineasNombre = lineasTextoFelicitacion(contexto, persona.nombre.toLocaleUpperCase("es-MX"), anchoTexto);
+      lineasNombre.slice(0, 2).forEach((linea, indice) => contexto.fillText(linea, textoX, heroY + 192 + indice * 25));
+      contexto.fillStyle = "#bdbdbd";
+      contexto.font = "14px Arial, Helvetica, sans-serif";
+      const lineasPuesto = lineasTextoFelicitacion(
+        contexto,
+        `${persona.cargo} · ${persona.area}`.toLocaleUpperCase("es-MX"),
+        anchoTexto
+      );
+      lineasPuesto.slice(0, 2).forEach((linea, indice) => contexto.fillText(linea, textoX, heroY + 237 + indice * 18));
+      const logoAncho = 130;
+      const logoAlto = logoAncho * logo.naturalHeight / logo.naturalWidth;
+      contexto.drawImage(logo, textoX, heroY + 286, logoAncho, logoAlto);
+
+      contexto.fillStyle = "#12212e";
+      contexto.font = "bold 22px Arial, Helvetica, sans-serif";
+      contexto.textAlign = "center";
+      contexto.fillText(`¡Felicidades, ${persona.nombre.split(/\s+/)[0]}!`, anchoLienzo / 2, 478);
+      contexto.fillStyle = "#273847";
+      contexto.font = "15px Arial, Helvetica, sans-serif";
+
+      const anioTexto = anios === 1 ? "año" : "años";
+      const inicioMensaje = esHoy
+        ? `Hoy celebramos tus ${anios} ${anioTexto} en DRFC Ingeniería S.A. de C.V. y queremos agradecértelo. Tu experiencia, compromiso y liderazgo han contribuido al logro de nuestros objetivos.`
+        : `El ${fechaCompleta} celebramos tus ${anios} ${anioTexto} en DRFC Ingeniería S.A. de C.V. y queremos agradecértelo. Tu experiencia, compromiso y liderazgo han contribuido al logro de nuestros objetivos.`;
+      let cursorY = 510;
+      cursorY += dibujarTextoFelicitacion(contexto, inicioMensaje, anchoLienzo / 2, cursorY, 536, 24, "center") + 12;
+      cursorY += dibujarTextoFelicitacion(
+        contexto,
+        "Seguimos creciendo y expandiéndonos, y tú eres parte importante de eso. Gracias por sumar tu visión a cada proyecto. Vamos por más metas juntos.",
+        anchoLienzo / 2, cursorY, 536, 24, "center"
+      ) + 16;
+      contexto.textAlign = "center";
+      contexto.fillText("Con aprecio,", anchoLienzo / 2, cursorY + 17);
+      const firmaY = cursorY + 25;
+      const firmaAncho = 230;
+      const firmaAlto = firmaAncho * firma.naturalHeight / firma.naturalWidth;
+      contexto.drawImage(firma, (anchoLienzo - firmaAncho) / 2, firmaY, firmaAncho, firmaAlto);
+
+      const footerY = firmaY + firmaAlto + 20;
+      const footerHeight = altoLienzo - footerY;
+      contexto.fillStyle = "#1c3140";
+      contexto.fillRect(0, footerY, anchoLienzo, footerHeight);
+      contexto.fillStyle = "#cbf37c";
+      contexto.fillRect(24, footerY + 20, 552, 2);
+      contexto.fillStyle = "#ffffff";
+      contexto.font = "bold 23px Arial, Helvetica, sans-serif";
+      contexto.textAlign = "center";
+      contexto.fillText("¡Gracias por ser parte de la red!", anchoLienzo / 2, footerY + 66);
+      contexto.drawImage(logo, (anchoLienzo - logoAncho) / 2, footerY + 82, logoAncho, logoAlto);
+      contexto.fillStyle = "#bdbdbd";
+      contexto.font = "14px Arial, Helvetica, sans-serif";
+      contexto.fillText("www.drfc.mx", anchoLienzo / 2, footerY + 164);
+      contexto.font = "12px Arial, Helvetica, sans-serif";
+      contexto.fillText("© DRFC INGENIERÍA S.A. DE C.V.", anchoLienzo / 2, footerY + 188);
+
+      return await new Promise((resolver, rechazar) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolver(blob);
+          else rechazar(new Error("El navegador no pudo generar el archivo PNG."));
+        }, "image/png");
+      });
+    }
+
+    function descargarImagenFelicitacion(blob, persona, anios) {
+      const nombre = normalizarTexto(persona.nombre).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "empleado";
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = `felicitacion_${nombre}_${anios}_aniversario.png`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function actualizarContadorAniversarios() {
       const hoy = [
         ...listaAniversarios(),
@@ -2588,7 +2761,7 @@
             const correo = String(persona.email || "").trim();
             const mailto = `mailto:${encodeURIComponent(correo)}?subject=${encodeURIComponent(`¡Felicidades por tu aniversario en DRFC!`)}&body=${encodeURIComponent(textoFelicitacion(persona, anios))}`;
             return `<div class="anniversary-row"><div><strong>${html(persona.nombre)}</strong><small>${anios} ${anios === 1 ? "año" : "años"} · Aniversario: ${html(fechaAniversario)} · ${html(correo || "Sin correo")}</small></div>
-              ${correo ? `<a class="control" href="${mailto}">Enviar felicitación</a>` : '<button class="control" type="button" disabled title="Captura el correo para habilitar">Sin correo</button>'}</div>`;
+              ${correo ? `<div class="anniversary-actions"><button class="control" type="button" data-generar-felicitacion data-persona-id="${html(idKey(persona.id))}" data-anios="${anios}" data-es-hoy="${fecha.esHoy}" data-mailto="${html(mailto)}">Enviar felicitación</button><small class="anniversary-send-status" role="status" aria-live="polite"></small></div>` : '<button class="control" type="button" disabled title="Captura el correo para habilitar">Sin correo</button>'}</div>`;
           }).join("") : '<div class="panel-empty">Sin aniversarios en este periodo.</div>'}
         </section>`).join("");
       const renderizarGrupoCumpleanos = (titulo, lista) => `
@@ -2611,6 +2784,38 @@
         : contenidoAniversarios + contenidoCumpleanos;
       el("export-anniversaries").hidden = soloCumpleanos;
     }
+
+    el("anniversary-content").addEventListener("click", (evento) => {
+      const boton = evento.target instanceof Element
+        ? evento.target.closest("[data-generar-felicitacion]")
+        : null;
+      if (!boton || boton.disabled) return;
+      const persona = personasActivas.find((actual) => idKey(actual.id) === boton.dataset.personaId);
+      const anios = Number(boton.dataset.anios);
+      const estado = boton.closest(".anniversary-actions").querySelector(".anniversary-send-status");
+      boton.disabled = true;
+      boton.textContent = "Generando imagen…";
+      estado.textContent = "";
+
+      void (async () => {
+        try {
+          if (!persona) throw new Error("No se encontró a la persona para esta felicitación.");
+          if (!Number.isInteger(anios) || anios < 0) throw new Error("El número de años de aniversario no es válido.");
+          const imagen = await generarImagenFelicitacion(persona, anios, boton.dataset.esHoy === "true");
+          descargarImagenFelicitacion(imagen, persona, anios);
+          const sinFoto = cacheFotos.get(persona.nombre) === "sin foto";
+          estado.textContent = sinFoto
+            ? "PNG descargado con iniciales; adjúntalo al correo que se abrirá."
+            : "PNG descargado; adjúntalo al correo que se abrirá.";
+          if (boton.dataset.mailto) window.location.href = boton.dataset.mailto;
+        } catch (error) {
+          estado.textContent = `No se pudo generar la felicitación: ${error.message}`;
+        } finally {
+          boton.disabled = false;
+          boton.textContent = "Enviar felicitación";
+        }
+      })();
+    });
 
     function exportarAniversariosDelMes() {
       const anio = new Date().getFullYear();
@@ -2942,18 +3147,52 @@
       });
     }
 
-    function actualizarNotaEstiloGafete() {
-      const nota = estiloGafete === "banda" ? "Usa más tinta que los otros estilos." : "";
-      el("badge-style-note").textContent = nota;
-      el("badge-multiple-style-note").textContent = nota;
-      el("badge-style-preview").value = estiloGafete;
-      el("badge-style-multiple").value = estiloGafete;
+    function configurarAniosVigenciaGafete() {
+      const selector = el("badge-validity-year");
+      if (!selector || selector.options.length) return;
+      const primerAnio = new Date().getFullYear();
+      for (let offset = 0; offset < 10; offset++) {
+        const anio = primerAnio + offset;
+        const opcion = document.createElement("option");
+        opcion.value = String(anio);
+        opcion.textContent = String(anio);
+        selector.appendChild(opcion);
+      }
     }
 
-    function cambiarEstiloGafete(estilo) {
-      estiloGafete = estilo;
-      actualizarNotaEstiloGafete();
-      if (el("badge-dialog").classList.contains("open")) renderizarGafete();
+    function actualizarControlesVigenciaGafete(persona) {
+      configurarAniosVigenciaGafete();
+      const vigencia = String(persona.vigencia || "").trim();
+      const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      const coincidenciaMes = meses.findIndex((mes) => vigencia.toLocaleLowerCase("es").includes(mes.toLocaleLowerCase("es")));
+      const coincidenciaAnio = vigencia.match(/\b(20\d{2}|19\d{2})\b/);
+      const ahora = new Date();
+      const mes = coincidenciaMes >= 0 ? coincidenciaMes + 1 : ahora.getMonth() + 1;
+      const anio = coincidenciaAnio ? coincidenciaAnio[1] : String(ahora.getFullYear());
+      el("badge-validity-month").value = String(mes);
+      if ([...el("badge-validity-year").options].some((opcion) => opcion.value === anio)) {
+        el("badge-validity-year").value = anio;
+      } else {
+        const opcion = document.createElement("option");
+        opcion.value = anio;
+        opcion.textContent = anio;
+        el("badge-validity-year").appendChild(opcion);
+        el("badge-validity-year").value = anio;
+      }
+    }
+
+    function guardarVigenciaGafete() {
+      if (!personaGafeteId) return;
+      const mes = Number(el("badge-validity-month").value);
+      const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      const vigencia = `${meses[mes - 1]} ${el("badge-validity-year").value}`;
+      try {
+        guardarCambios(personaGafeteId, { vigencia });
+        renderizarGafete();
+        ocultarError();
+      } catch (error) {
+        mostrarError(error.message);
+      }
     }
 
     function abrirGafete(id) {
@@ -2973,6 +3212,7 @@
       el("badge-preview").innerHTML = `<div class="badge-preview-stage"><div class="badge-preview-scale" style="--badge-preview-zoom:${zoomGafete}">${contenidoGafete(persona, ladoGafete, estiloGafete)}</div></div>`;
       el("badge-mode-preview").value = normalizarModalidadGafete(persona.modalidadGafete);
       actualizarSelectorLogoEmpresaGafete(persona);
+      actualizarControlesVigenciaGafete(persona);
       el("badge-preview-notes").innerHTML = '<span data-badge-photo-note></span>';
       el("badge-preview").querySelectorAll(".avatar-photo").forEach((img) => cargarFoto(img, img.dataset.photoName));
       prepararLogosGafete(el("badge-preview"));
@@ -2983,7 +3223,6 @@
       el("badge-preview").querySelector(".badge-preview-scale").style.setProperty("--badge-preview-zoom", zoomGafete);
       el("badge-zoom-value").textContent = `${Math.round(zoomGafete * 100)}%`;
       actualizarControlesEncuadreGafete();
-      actualizarNotaEstiloGafete();
     }
 
     function cambiarModalidadGafete(modalidad) {
@@ -3101,101 +3340,6 @@
       }
     }
 
-    function importarEncuadresGafete(texto) {
-      const datos = JSON.parse(texto);
-      if (!datos || datos.version !== 1 || !datos.encuadres ||
-          Array.isArray(datos.encuadres) || typeof datos.encuadres !== "object") {
-        throw new Error("El JSON debe contener version 1 y un objeto encuadres.");
-      }
-      Object.entries(datos.encuadres).forEach(([clave, encuadre]) => {
-        if (!/^(empleado|id):.+/.test(clave) || !encuadreValido(encuadre)) {
-          throw new Error(`El encuadre "${clave}" tiene valores inválidos.`);
-        }
-      });
-      guardarEncuadresGafete({ ...encuadresGafete, ...datos.encuadres });
-      actualizarControlesEncuadreGafete();
-      el("badge-frame-status").textContent = `Se importaron ${Object.keys(datos.encuadres).length} encuadres.`;
-    }
-
-    async function descargarGafeteEditable(persona) {
-      const temporal = document.createElement("div");
-      temporal.setAttribute("aria-hidden", "true");
-      temporal.style.cssText = "position:fixed;left:-10000px;top:0;z-index:-1;";
-      temporal.innerHTML =
-        contenidoGafete(persona, "frente", estiloGafete) +
-        contenidoGafete(persona, "reverso", estiloGafete);
-      document.body.appendChild(temporal);
-      try {
-        const fotos = [...temporal.querySelectorAll(".avatar-photo")];
-        fotos.forEach((imagen) => cargarFoto(imagen, imagen.dataset.photoName));
-        await esperarFotosGafete(fotos);
-        prepararLogosGafete(temporal);
-        await esperarImagenesCriticasGafete(temporal);
-        ajustarTextoGafete(temporal);
-        temporal.querySelectorAll("img").forEach((imagen) => {
-          const ruta = imagen.currentSrc || imagen.src;
-          if (ruta) imagen.setAttribute("src", new URL(ruta, document.baseURI).href);
-        });
-
-        const escala = Math.round(escalaGafeteImpresion * 100);
-        const estilos = document.querySelector("style").textContent;
-        const documento = `<!doctype html>
-          <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>Gafete de ${html(persona.nombre)}</title>
-          <style>${estilos}
-            body.badge-download-body { display:block !important; height:auto !important; min-height:100vh; overflow:auto !important; padding:16px; background:#e9eef2; }
-            .badge-download-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin:0 auto 16px; }
-            .badge-download-controls label { display:grid; gap:4px; color:var(--text); font-size:13px; }
-            .badge-download-controls input { width:220px; accent-color:var(--accent); }
-            .badge-download-pages { display:grid; justify-items:center; gap:16px; }
-            .badge-download-page { display:grid; place-items:start center; box-sizing:border-box; width:216mm; min-height:279mm; padding-top:8mm; background:#fff; box-shadow:0 2px 12px #0002; break-after:page; page-break-after:always; }
-            .badge-download-page:last-child { break-after:auto; page-break-after:auto; }
-            .badge-download-card { transform:scale(var(--badge-download-scale, 1.5)); transform-origin:top center; }
-            @media print {
-              @page { size:letter portrait; margin:0; }
-              body.badge-download-body { display:block !important; height:auto !important; min-height:0 !important; overflow:visible !important; padding:0 !important; background:#fff !important; }
-              .badge-download-controls { display:none !important; }
-              .badge-download-pages { display:block; }
-              .badge-download-page { width:216mm; height:279mm; min-height:279mm; margin:0; box-shadow:none; }
-            }
-          </style></head>
-          <body class="badge-download-body">
-            <header class="badge-download-controls">
-              <label>Escala de impresión <input id="badge-download-scale" type="range" min="100" max="200" step="5" value="${escala}">
-                <output id="badge-download-scale-value">${escala}%</output></label>
-              <button class="control primary" type="button" onclick="window.print()">Imprimir o guardar como PDF</button>
-              <span>Ajusta la escala y elige «Guardar como PDF» en el cuadro de impresión.</span>
-            </header>
-            <main class="badge-download-pages">
-              <section class="badge-download-page"><div class="badge-download-card" style="--badge-download-scale:${escala / 100}">${temporal.children[0].outerHTML}</div></section>
-              <section class="badge-download-page"><div class="badge-download-card" style="--badge-download-scale:${escala / 100}">${temporal.children[1].outerHTML}</div></section>
-            </main>
-            <script>
-              const scale = document.getElementById("badge-download-scale");
-              const scaleValue = document.getElementById("badge-download-scale-value");
-              scale.addEventListener("input", () => {
-                const value = Number(scale.value) / 100;
-                scaleValue.textContent = scale.value + "%";
-                document.querySelectorAll(".badge-download-card").forEach((card) =>
-                  card.style.setProperty("--badge-download-scale", value)
-                );
-              });
-            <\/script>
-          </body></html>`;
-        const url = URL.createObjectURL(new Blob([documento], { type: "text/html;charset=utf-8" }));
-        const enlace = document.createElement("a");
-        const nombreArchivo = normalizarTexto(persona.nombre).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-        enlace.href = url;
-        enlace.download = `gafete_${nombreArchivo || "empleado"}.html`;
-        document.body.appendChild(enlace);
-        enlace.click();
-        enlace.remove();
-        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      } finally {
-        temporal.remove();
-      }
-    }
-
     // Resolución de exportación. 1 px CSS = 1/96 in, así que la escala del lienzo
     // es dpi / 96. 600 dpi da texto y trazos nítidos incluso en impresoras láser;
     // las impresoras de tarjetas PVC (300 dpi) reducen sin pérdida visible.
@@ -3223,7 +3367,7 @@
     }
 
     // Inserta un bloque pHYs en el PNG para que Word, PowerPoint, Photoshop y los
-    // programas de impresoras de tarjetas lo abran a tamaño real (54 × 85.6 mm)
+    // programas de impresoras de tarjetas lo abran a tamaño real (54.4 × 86.4 mm)
     // en lugar de asumir 72/96 dpi.
     async function agregarDpiPng(blob, dpi) {
       const original = new Uint8Array(await blob.arrayBuffer());
@@ -3729,41 +3873,6 @@
       enlace.click();
       enlace.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 10000);
-    }
-
-    async function prepararImpresionGafetes(personasParaImprimir, multiple) {
-      const area = el("badge-print-area");
-      if (multiple) {
-        const paginas = [];
-        for (let indice = 0; indice < personasParaImprimir.length; indice += 9) {
-          const pagina = personasParaImprimir.slice(indice, indice + 9);
-          paginas.push(`<div class="badge-sheet-page"><div class="badge-sheet">${pagina.map((persona) =>
-            `<div class="badge-sheet-item">${contenidoGafete(persona)}<span class="badge-cut-marks" aria-hidden="true"></span></div>`
-          ).join("")}</div></div>`);
-        }
-        area.innerHTML = paginas.join("");
-      } else {
-        const persona = personasParaImprimir[0];
-        area.style.setProperty("--badge-print-scale", escalaGafeteImpresion);
-        area.innerHTML =
-          `<section class="badge-print-page">${contenidoGafete(persona, "frente")}</section>` +
-          `<section class="badge-print-page">${contenidoGafete(persona, "reverso")}</section>`;
-      }
-      area.hidden = false;
-      document.body.classList.add("printing-badge", multiple ? "badge-multiple" : "badge-single");
-      const imagenes = [...area.querySelectorAll(".avatar-photo")];
-      imagenes.forEach((img) => cargarFoto(img, img.dataset.photoName));
-      prepararLogosGafete(area);
-      await esperarFotosGafete(imagenes);
-      await Promise.all([...area.querySelectorAll("img")].map((img) =>
-        img.complete ? Promise.resolve() : new Promise((resolver) => {
-          img.addEventListener("load", resolver, { once: true });
-          img.addEventListener("error", resolver, { once: true });
-        })
-      ));
-      prepararLogosGafete(area);
-      ajustarTextoGafete(area);
-      window.print();
     }
 
     function actualizarListaGafetes() {
@@ -4456,12 +4565,6 @@
     });
     el("badge-mode-preview").addEventListener("change", (evento) => cambiarModalidadGafete(evento.target.value));
     el("badge-client-logo-preview").addEventListener("change", (evento) => cambiarLogoEmpresaGafete(evento.target.value));
-    el("badge-style-preview").addEventListener("change", (evento) => cambiarEstiloGafete(evento.target.value));
-    el("badge-style-multiple").addEventListener("change", (evento) => cambiarEstiloGafete(evento.target.value));
-    el("badge-print-scale").addEventListener("input", (evento) => {
-      escalaGafeteImpresion = Number(evento.target.value) / 100;
-      el("badge-print-scale-value").textContent = `${evento.target.value}%`;
-    });
     el("badge-zoom-out").addEventListener("click", () => {
       zoomGafete = Math.max(.7, Math.round((zoomGafete - .1) * 10) / 10);
       renderizarGafete();
@@ -4479,23 +4582,6 @@
     });
     el("reset-badge-frame").addEventListener("click", restablecerEncuadreGafete);
     el("apply-badge-frame-all").addEventListener("click", aplicarEncuadreSinPersonalizar);
-    el("export-badge-frames").addEventListener("click", () => {
-      descargarJson("encuadres_gafetes_drfc.json", { version: 1, encuadres: encuadresGafete });
-      el("badge-frame-status").textContent = "Se exportó el archivo JSON de encuadres.";
-    });
-    el("import-badge-frames").addEventListener("click", () => el("badge-frames-file").click());
-    el("badge-frames-file").addEventListener("change", async (evento) => {
-      const archivo = evento.target.files && evento.target.files[0];
-      if (!archivo) return;
-      try {
-        importarEncuadresGafete(await archivo.text());
-        ocultarError();
-      } catch (error) {
-        mostrarError(`No se pudieron importar los encuadres: ${error.message}`);
-      } finally {
-        evento.target.value = "";
-      }
-    });
     el("badge-preview").addEventListener("pointerdown", (evento) => {
       const marco = evento.target.closest(".badge-photo");
       const imagen = marco?.querySelector("img");
@@ -4536,20 +4622,6 @@
     };
     el("badge-preview").addEventListener("pointerup", terminarArrastreEncuadre);
     el("badge-preview").addEventListener("pointercancel", terminarArrastreEncuadre);
-    el("print-badge").addEventListener("click", () => {
-      const persona = porId.get(personaGafeteId);
-      if (persona) prepararImpresionGafetes([persona], false);
-    });
-    el("download-badge").addEventListener("click", async () => {
-      const persona = porId.get(personaGafeteId);
-      if (!persona) return;
-      try {
-        await descargarGafeteEditable(persona);
-        ocultarError();
-      } catch (error) {
-        mostrarError(`No se pudo descargar el gafete: ${error.message}`);
-      }
-    });
     el("download-badge-png").addEventListener("click", async () => {
       const persona = porId.get(personaGafeteId);
       if (!persona) return;
@@ -4558,6 +4630,25 @@
         ocultarError();
       } catch (error) {
         mostrarError(`No se pudieron descargar las imágenes PNG del gafete: ${error.message}`);
+      }
+    });
+    el("badge-validity-month").addEventListener("change", guardarVigenciaGafete);
+    el("badge-validity-year").addEventListener("change", guardarVigenciaGafete);
+    el("download-badge-pptx").addEventListener("click", async (evento) => {
+      const persona = porId.get(personaGafeteId);
+      if (!persona) return;
+      const boton = evento.currentTarget;
+      const textoOriginal = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = "Generando PowerPoint...";
+      try {
+        await descargarGafetesPowerPoint([persona], estiloGafete);
+        ocultarError();
+      } catch (error) {
+        mostrarError(`No se pudo crear el PowerPoint: ${error.message}`);
+      } finally {
+        boton.disabled = false;
+        boton.textContent = textoOriginal;
       }
     });
     el("open-multi-badge").addEventListener("click", () => {
@@ -4573,7 +4664,6 @@
       el("badge-area").value = "";
       el("badge-type").value = "";
       el("badge-mode").value = "";
-      actualizarNotaEstiloGafete();
       actualizarListaGafetes();
       el("multi-badge-dialog").classList.add("open");
     });
@@ -4585,15 +4675,6 @@
     el("badge-area").addEventListener("change", actualizarListaGafetes);
     el("badge-type").addEventListener("change", actualizarListaGafetes);
     el("badge-mode").addEventListener("change", actualizarListaGafetes);
-    el("print-multiple-badges").addEventListener("click", () => {
-      const ids = [...el("badge-picker-list").querySelectorAll("input:checked")].map((input) => input.value);
-      if (!ids.length) {
-        mostrarError("Selecciona al menos una persona para imprimir gafetes.");
-        return;
-      }
-      el("multi-badge-dialog").classList.remove("open");
-      prepararImpresionGafetes(ids.map((id) => porId.get(id)).filter(Boolean), true);
-    });
     el("export-multiple-badges-pptx").addEventListener("click", async (evento) => {
       const ids = [...el("badge-picker-list").querySelectorAll("input:checked")].map((input) => input.value);
       const personas = ids.map((id) => porId.get(id)).filter(Boolean);
@@ -4606,7 +4687,7 @@
       boton.disabled = true;
       boton.textContent = "Generando PowerPoint...";
       try {
-        await descargarGafetesPowerPoint(personas, el("badge-style-multiple").value);
+        await descargarGafetesPowerPoint(personas, estiloGafete);
         ocultarError();
       } catch (error) {
         mostrarError(`No se pudo crear el PowerPoint: ${error.message}`);
@@ -4614,11 +4695,6 @@
         boton.disabled = false;
         boton.textContent = textoOriginal;
       }
-    });
-    window.addEventListener("afterprint", () => {
-      document.body.classList.remove("printing-badge", "badge-single", "badge-multiple");
-      el("badge-print-area").hidden = true;
-      el("badge-print-area").innerHTML = "";
     });
     document.addEventListener("keydown", (evento) => {
       if (evento.key === "Escape") {

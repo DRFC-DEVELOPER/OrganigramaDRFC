@@ -3604,7 +3604,7 @@ const organigrama = [
   },
   {
     "ID": 208,
-    "Nombre": "José Oswaldo Romero Torres",
+    "Nombre": "Oswaldo Romero Torres",
     "Puesto": "Gerencia",
     "Área": "Proyectos de Gobierno",
     "Jefe directo": "José Antonio Alvarado Rodríguez",
