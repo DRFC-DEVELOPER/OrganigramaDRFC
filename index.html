@@ -1068,7 +1068,8 @@
     </div>
   </section>
 
-  <script src="datos_organigrama.js?v=20261118-2"></script>
+  <script src="datos_organigrama.js?v=20261211-1"></script>
+  <script src="fotos_disponibles.js?v=20261211-1"></script>
   <script>
     /* ============================== Datos ============================== */
     const ENCUADRE_POR_DEFECTO = { zoom: 1.15, x: 50, y: 15 };
@@ -1151,6 +1152,9 @@
     let orientacionHorizontal = false;
     let arrastre = null;
     const cacheFotos = new Map();
+    const fotosDisponibles = Array.isArray(window.FOTOS_DISPONIBLES)
+      ? new Map(window.FOTOS_DISPONIBLES.map((ruta) => [ruta.normalize("NFC"), ruta]))
+      : null;
     const carpetasFotoPorPersona = new Map([
       ["Elena Abigail Alanis Reyes", "assets/img/ingenería digital"],
       ["Hugo Martínez Cruz", "assets/img/ingenería digital"],
@@ -1835,9 +1839,15 @@
         "assets/img/Personal",
         carpetasFotoPorPersona.get(nombre)
       ].filter(Boolean))];
-      const rutas = carpetas.flatMap((carpeta) => nombres.flatMap((nombreNormalizado) =>
-        extensiones.map((extension) => encodeURI(`${carpeta}/${nombreNormalizado}${extension}`))
+      const candidatas = carpetas.flatMap((carpeta) => nombres.flatMap((nombreNormalizado) =>
+        extensiones.map((extension) => `${carpeta}/${nombreNormalizado}${extension}`)
       ));
+      // Con la lista de fotos (fotos_disponibles.js) solo se pide la foto que existe:
+      // probar todas las rutas genera cientos de errores 404 y GitHub Pages bloquea la IP.
+      const rutas = [...new Set(fotosDisponibles
+        ? candidatas.map((ruta) => fotosDisponibles.get(ruta.normalize("NFC"))).filter(Boolean)
+        : candidatas
+      )].map((ruta) => encodeURI(ruta));
       let resolver;
       const pendiente = new Promise((resolve) => { resolver = resolve; });
       cacheFotos.set(nombre, pendiente);
