@@ -729,9 +729,10 @@
     .badge-back .badge-signature { display: grid; gap: .9mm; color: var(--gafete-marino); font-size: 6pt; line-height: 1; }
     .badge-back .badge-signature-line { position: relative; display: block; height: 10.5mm; border: 0; }
     /* La línea es un elemento con fondo (no border-bottom) para que también salga en el PNG. */
-    .badge-signature-rule { position: absolute; right: 0; bottom: 0; left: 0; height: .25mm; background: var(--gafete-marino); }
+    .badge-signature-rule { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: .25mm; background: var(--gafete-marino); }
     .badge-back .badge-signature-text { display: block; }
     .badge-back .badge-signature-image { position: absolute; inset: 0 0 .4mm; width: 100%; height: calc(100% - .4mm); object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; }
+    .badge-back .badge-direction-signature-image { z-index: 2; inset: 0 0 -.4mm; height: calc(100% + .4mm); }
     .badge-back .badge-company-address { top: 61.5mm; left: 3mm; right: 3mm; display: grid; gap: .25mm; color: var(--gafete-marino); font-size: 6.5pt; font-style: normal; line-height: 1.2; }
     .badge-address-line { display: block; white-space: nowrap; }
     .badge-address-first { display: flex; align-items: center; justify-content: center; gap: 1mm; }
@@ -3030,7 +3031,7 @@
           <div class="badge-back-box badge-contact-box"><span class="badge-back-field-label">CONTACTO DE EMERGENCIA</span>${contactoEmergenciaGafete(persona.contactoEmergencia)}</div>
           <div class="badge-signatures">
             <div class="badge-signature"><span class="badge-signature-line"><span class="badge-signature-rule"></span>${firmaEmpleadoGafete(persona)}</span><span class="badge-signature-text">Firma del empleado</span></div>
-            <div class="badge-signature"><span class="badge-signature-line"><span class="badge-signature-rule"></span><img class="badge-signature-image" src="assets/img/gafete/elementos/firma_direccion.png" alt="" aria-hidden="true"></span><span class="badge-signature-text">Firma de la dirección</span></div>
+            <div class="badge-signature"><span class="badge-signature-line"><span class="badge-signature-rule"></span><img class="badge-signature-image badge-direction-signature-image" src="assets/img/gafete/elementos/firma_direccion.png" alt="" aria-hidden="true"></span><span class="badge-signature-text">Firma de la dirección</span></div>
           </div>
           <address class="badge-company-address">
             <span class="badge-address-first"><img class="badge-address-icon" src="${iconoUbicacionGafete}" alt="" aria-hidden="true"><span class="badge-address-line">Camino a Ocotepec, SN</span></span>
