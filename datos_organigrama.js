@@ -1904,7 +1904,7 @@ const organigrama = [
   },
   {
     "ID": 105,
-    "Nombre": "Saúl Martinez Piña",
+    "Nombre": "Saúl Martínez Piña",
     "Puesto": "Ayudante General",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Adrián Carrasco Abarca",
@@ -2304,7 +2304,7 @@ const organigrama = [
   },
   {
     "ID": 126,
-    "Nombre": "Sergio Gutierrez Monjaraz",
+    "Nombre": "Sergio Gutiérrez Monjarraz",
     "Puesto": "Almacenista",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Rafael Mendoza Arriaga",
@@ -2384,8 +2384,8 @@ const organigrama = [
   },
   {
     "ID": 130,
-    "Nombre": "Adan Bahena Gil",
-    "Puesto": "Ayudante General",
+    "Nombre": "Adán Bahena Gil",
+    "Puesto": "Técnico A",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -2404,8 +2404,8 @@ const organigrama = [
   },
   {
     "ID": 131,
-    "Nombre": "Adolfo Angel Sotelo Maya",
-    "Puesto": "Técnico B",
+    "Nombre": "Adolfo Ángel Sotelo Maya",
+    "Puesto": "Jefe de Cuadrilla",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -2444,8 +2444,8 @@ const organigrama = [
   },
   {
     "ID": 133,
-    "Nombre": "Alan Josue Camacho Gomez",
-    "Puesto": "Técnico B",
+    "Nombre": "Alan Josué Camacho Gómez",
+    "Puesto": "Ayudante General",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -2464,7 +2464,7 @@ const organigrama = [
   },
   {
     "ID": 134,
-    "Nombre": "Aldo Yair Perez Hernandez",
+    "Nombre": "Aldo Yair Pérez Hernández",
     "Puesto": "Técnico B",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
@@ -2584,8 +2584,8 @@ const organigrama = [
   },
   {
     "ID": 141,
-    "Nombre": "Avinabda Espinoza Roman",
-    "Puesto": "Técnico B",
+    "Nombre": "Avinabda Ramírez Román",
+    "Puesto": "Jefe de Cuadrilla",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -2645,7 +2645,7 @@ const organigrama = [
   {
     "ID": 145,
     "Nombre": "Daniel Morales Iturbe",
-    "Puesto": "Técnico A",
+    "Puesto": "Jefe de Cuadrilla",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -2664,7 +2664,7 @@ const organigrama = [
   },
   {
     "ID": 146,
-    "Nombre": "David Becerra Diaz",
+    "Nombre": "David Becerra Díaz",
     "Puesto": "Ayudante General",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
@@ -2684,8 +2684,8 @@ const organigrama = [
   },
   {
     "ID": 147,
-    "Nombre": "David Velazquez Merida",
-    "Puesto": "Técnico B",
+    "Nombre": "David Velázquez Mérida",
+    "Puesto": "Ayudante General",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -2805,7 +2805,7 @@ const organigrama = [
   {
     "ID": 157,
     "Nombre": "Gilberto Bonilla Villanueva",
-    "Puesto": "Técnico A",
+    "Puesto": "Ayudante General",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -2824,7 +2824,7 @@ const organigrama = [
   },
   {
     "ID": 159,
-    "Nombre": "Hector Raul Lopez Ayala",
+    "Nombre": "Héctor Raúl López Ayala",
     "Puesto": "Ayudante General",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
@@ -2864,7 +2864,7 @@ const organigrama = [
   },
   {
     "ID": 161,
-    "Nombre": "Honorato Gomez Medina",
+    "Nombre": "Honorato Gómez Medina",
     "Puesto": "Ayudante General",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
@@ -2884,7 +2884,7 @@ const organigrama = [
   },
   {
     "ID": 162,
-    "Nombre": "Irving André Segura Hernandez",
+    "Nombre": "Irving André Segura Hernández",
     "Puesto": "Ayudante General",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
@@ -3024,8 +3024,8 @@ const organigrama = [
   },
   {
     "ID": 172,
-    "Nombre": "Jose Angel Pantoja Campos",
-    "Puesto": "Ayudante General",
+    "Nombre": "José Ángel Pantoja Campos",
+    "Puesto": "Técnico A",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -3104,8 +3104,8 @@ const organigrama = [
   },
   {
     "ID": 177,
-    "Nombre": "Jovanny Salgado Diaz",
-    "Puesto": "Jefe de Cuadrilla",
+    "Nombre": "Jovanny Salgado Díaz",
+    "Puesto": "Técnico A",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -3144,7 +3144,7 @@ const organigrama = [
   },
   {
     "ID": 179,
-    "Nombre": "Kevin Camilo Cazares Garcia",
+    "Nombre": "Kevin Camilo Cázares García",
     "Puesto": "Ayudante General",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
@@ -3204,8 +3204,8 @@ const organigrama = [
   },
   {
     "ID": 183,
-    "Nombre": "Mario Joel Flores Gomez",
-    "Puesto": "Técnico B",
+    "Nombre": "Mario Joel Flores Gómez",
+    "Puesto": "Jefe de Cuadrilla",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -3324,8 +3324,8 @@ const organigrama = [
   },
   {
     "ID": 190,
-    "Nombre": "Moises Salgado Cardenas",
-    "Puesto": "Jefe de Cuadrilla",
+    "Nombre": "Moisés Salgado Cárdenas",
+    "Puesto": "Técnico B",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -3424,8 +3424,8 @@ const organigrama = [
   },
   {
     "ID": 196,
-    "Nombre": "Raul Bautista Cayetano",
-    "Puesto": "Técnico A",
+    "Nombre": "Raúl Bautista Cayetano",
+    "Puesto": "Jefe de Cuadrilla",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
@@ -3524,8 +3524,8 @@ const organigrama = [
   },
   {
     "ID": 203,
-    "Nombre": "Wuilver Escobar Gomez",
-    "Puesto": "Ayudante General",
+    "Nombre": "Wuilver Escobar Gómez",
+    "Puesto": "Técnico B",
     "Área": "Mantenimiento de red",
     "Jefe directo": "Samuel Ferrel Silva",
     "ID Jefe": 129,
